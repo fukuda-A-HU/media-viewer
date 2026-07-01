@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マイメディアビューア</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== ログイン画面 ===== -->
+  <section id="login-view" class="login-view hidden">
+    <div class="login-card">
+      <h1>🎬 マイメディアビューア</h1>
+      <p class="muted">PC のフォルダ内にある動画・画像を再生します。</p>
+      <button id="login-btn" class="btn-github">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub でログイン
+      </button>
+      <p id="login-error" class="error hidden"></p>
+    </div>
+  </section>
+
+  <!-- ===== 本体（メディア一覧）===== -->
+  <section id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand">🎬 マイメディアビューア</div>
+      <div class="toolbar">
+        <button id="pick-folder-btn" class="btn">📂 フォルダを選択</button>
+        <button id="reopen-folder-btn" class="btn hidden">↩ 前回のフォルダを開く</button>
+        <input id="search" class="search" type="search" placeholder="ファイル名で絞り込み…" />
+        <select id="type-filter" class="select">
+          <option value="all">すべて</option>
+          <option value="video">動画のみ</option>
+          <option value="image">画像のみ</option>
+        </select>
+        <span id="user-badge" class="user-badge"></span>
+        <button id="logout-btn" class="btn btn-ghost">ログアウト</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <p id="status" class="status">フォルダを選択してください。</p>
+      <div id="gallery" class="gallery"></div>
+    </main>
+  </section>
+
+  <!-- ===== 全画面プレイヤー ===== -->
+  <div id="player" class="player hidden">
+    <button id="player-close" class="player-close" title="閉じる (Esc)">✕</button>
+    <button id="player-prev" class="player-nav player-prev" title="前へ (←)">‹</button>
+    <button id="player-next" class="player-nav player-next" title="次へ (→)">›</button>
+    <div id="player-stage" class="player-stage"></div>
+    <div id="player-caption" class="player-caption"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
